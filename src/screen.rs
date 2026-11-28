@@ -720,6 +720,20 @@ impl Screen {
             .is_some_and(crate::row::Row::wrapped)
     }
 
+    /// Returns whether origin mode (DECOM, `CSI ? 6 h`) is set: cursor
+    /// positions are then relative to the top of the scroll region.
+    #[must_use]
+    pub fn origin_mode(&self) -> bool {
+        self.grid().origin_mode()
+    }
+
+    /// Returns the scroll region (DECSTBM) as 0-based (top, bottom) rows,
+    /// both inclusive.
+    #[must_use]
+    pub fn scroll_region(&self) -> (u16, u16) {
+        self.grid().scroll_region()
+    }
+
     /// Returns whether the alternate screen is currently in use.
     #[must_use]
     pub fn alternate_screen(&self) -> bool {
