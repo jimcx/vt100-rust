@@ -1624,6 +1624,24 @@ impl<CB: crate::Callbacks> WrappedScreen<CB> {
                 [49] => {
                     screen.attrs.bgcolor = crate::Color::Default;
                 }
+                // Underline colour, not kept: its parameters are consumed so they aren't read
+                // as codes of their own (`58;2;204;167;0` would otherwise set dim, then reset
+                // everything). The colon form (`58:2::r:g:b`) arrives as one parameter.
+                [58] => match next_param!() {
+                    [2] => {
+                        next_param!();
+                        next_param!();
+                        next_param!();
+                    }
+                    [5] => {
+                        next_param!();
+                    }
+                    _ => {
+                        unhandled(self);
+                        return;
+                    }
+                },
+                [58, ..] | [59] => {}
                 [n] if (90..=97).contains(n) => {
                     screen.attrs.fgcolor = crate::Color::Idx(to_u8!(*n) - 82);
                 }
